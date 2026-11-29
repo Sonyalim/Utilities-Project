@@ -7,6 +7,12 @@ const bdd = defineBddConfig({
   steps: 'steps/*.ts',
 });
 
+const apiBdd = defineBddConfig({
+  outputDir: '.features-gen-api',
+  features: 'features/api/*.feature',
+  steps: 'steps/api/*.ts',
+});
+
 export default defineConfig({
   webServer: {
     command: 'node app/server.js',
@@ -31,6 +37,11 @@ export default defineConfig({
     {
       name: 'api',
       testDir: 'tests/api',
+      use: { baseURL: process.env.API_URL ?? 'http://127.0.0.1:4173' },
+    },
+    {
+      name: 'bdd-api',
+      testDir: apiBdd,
       use: { baseURL: process.env.API_URL ?? 'http://127.0.0.1:4173' },
     },
   ],
